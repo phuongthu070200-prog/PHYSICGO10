@@ -21,6 +21,9 @@
     .tab-active { background-color: #2563eb; color: #ffffff; }
     .tab-inactive { color: #475569; }
     .tab-inactive:hover { background-color: #e2e8f0; }
+    .subtab-active { background-color: #0f172a; color: #ffffff; }
+    .subtab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+    .subtab-inactive:hover { background-color: #f1f5f9; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -98,28 +101,27 @@
   <div id="onboardingModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
       <h2 class="text-xl font-bold text-slate-900">Hoàn tất hồ sơ học tập</h2>
-      <p class="text-sm text-slate-500 mt-1">Thông tin này giúp giáo viên ghi nhận đúng quá trình ôn luyện theo lớp của em.</p>
+      <p class="text-sm text-slate-500 mt-1">Chọn lớp và tên của em để giáo viên ghi nhận đúng kết quả ôn luyện.</p>
       <form id="onboardingForm" class="space-y-4 mt-5">
         <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">1. Chọn lớp của em</label>
+          <select id="selectClassName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm bg-white">
+            <option value="">-- Chọn lớp --</option>
+          </select>
+        </div>
+
+        <div id="rosterSelectWrapper" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">2. Chọn tên em trong danh sách lớp</label>
+          <select id="selectRosterStudent" class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 bg-blue-50/40 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+            <option value="">-- Chọn họ và tên của em --</option>
+          </select>
+        </div>
+
+        <div id="manualNameWrapper">
           <label class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên học sinh</label>
           <input id="inputFullName" type="text" required placeholder="VD: Nguyễn Minh Khang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm" />
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Lớp</label>
-          <select id="selectClassName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm bg-white">
-            <option value="">-- Chọn lớp của em --</option>
-            <option value="10A1">10A1</option>
-            <option value="10A2">10A2</option>
-            <option value="10A3">10A3</option>
-            <option value="10A4">10A4</option>
-            <option value="10A5">10A5</option>
-            <option value="10A6">10A6</option>
-            <option value="10A7">10A7</option>
-            <option value="10A8">10A8</option>
-            <option value="10A9">10A9</option>
-            <option value="10A10">10A10</option>
-          </select>
-        </div>
+
         <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">Bắt đầu ôn tập</button>
       </form>
     </div>
@@ -195,37 +197,10 @@
           </button>
         </div>
 
-        <!-- Các chặng kiến thức Vật lí 10 -->
+        <!-- Các chặng kiến thức Vật lí 10 (Hiển thị động theo ngân hàng câu hỏi) -->
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900 mb-3">Chọn chặng ôn luyện nhanh (5 câu / lượt)</h2>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-400 transition">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">Chặng 1</span>
-                <h3 class="text-base font-extrabold text-slate-900 mt-2">Động học</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Độ dịch chuyển, vận tốc, gia tốc, đồ thị $d-t$, $v-t$, rơi tự do &amp; ném ngang.</p>
-              </div>
-              <button data-chapter="Động học" class="btn-start-quiz mt-4 w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">Bắt đầu chặng 1</button>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-indigo-400 transition">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Chặng 2</span>
-                <h3 class="text-base font-extrabold text-slate-900 mt-2">Động lực học</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Ba định luật Newton, tổng hợp lực, trọng lực, lực ma sát và phản lực.</p>
-              </div>
-              <button data-chapter="Động lực học" class="btn-start-quiz mt-4 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Bắt đầu chặng 2</button>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-emerald-400 transition">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Chặng 3</span>
-                <h3 class="text-base font-extrabold text-slate-900 mt-2">Năng lượng &amp; Công</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Công cơ học, công suất, động năng, thế năng, định luật bảo toàn cơ năng.</p>
-              </div>
-              <button data-chapter="Năng lượng & Công" class="btn-start-quiz mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Bắt đầu chặng 3</button>
-            </div>
-          </div>
+          <h2 class="text-lg font-extrabold text-slate-900 mb-3">Chọn chuyên đề ôn luyện (tối đa 5 câu ngẫu nhiên / lượt)</h2>
+          <div id="chapterCardsGrid" class="grid sm:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
@@ -329,71 +304,251 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">Bảng điều khiển Giáo viên &amp; Dữ liệu NCKH</h2>
-            <p class="text-sm text-slate-500">Theo dõi tiến độ học sinh theo từng lớp và xuất dữ liệu định lượng.</p>
+            <p class="text-sm text-slate-500">Quản lý danh sách học sinh, ngân hàng câu hỏi và xuất dữ liệu từng lớp.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="teacherClassFilter" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-blue-500">
-              <option value="ALL">Tất cả các lớp</option>
-            </select>
-            <button id="btnRefreshTeacherData" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">Làm mới</button>
-            <button id="btnExportClassCSV" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">Xuất CSV lớp này</button>
+          <button id="btnRefreshTeacherData" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">🔄 Làm mới dữ liệu</button>
+        </div>
+
+        <!-- Menu con trong tab Giáo viên -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-subtab="analytics" class="teacher-subtab subtab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">📊 Theo dõi tiến độ &amp; Xuất CSV</button>
+          <button data-subtab="roster" class="teacher-subtab subtab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">👩‍🎓 Nhập danh sách học sinh (<span id="rosterCountLabel">0</span>)</button>
+          <button data-subtab="questions" class="teacher-subtab subtab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">📝 Ngân hàng câu hỏi (<span id="questionCountLabel">15</span>)</button>
+        </div>
+
+        <!-- SUB-TAB 3.1: THEO DÕI TIẾN ĐỘ & XUẤT CSV -->
+        <div id="teacher-sub-analytics" class="teacher-subpanel space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600 uppercase">Lọc theo lớp:</span>
+              <select id="teacherClassFilter" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-blue-500">
+                <option value="ALL">Tất cả các lớp</option>
+              </select>
+            </div>
+            <button id="btnExportClassCSV" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">📥 Xuất CSV lớp này</button>
+          </div>
+
+          <!-- KPI tổng quan lớp -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">Tổng học sinh</div>
+              <div id="tTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">Tổng lượt làm câu</div>
+              <div id="tTotalAttempts" class="text-2xl font-extrabold text-blue-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">Tỷ lệ đúng TB lớp</div>
+              <div id="tClassAccuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500">Thời gian TB / câu</div>
+              <div id="tClassAvgTime" class="text-2xl font-extrabold text-indigo-600 mt-1">0s</div>
+            </div>
+          </div>
+
+          <!-- Bảng danh sách học sinh theo lớp -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-800">Danh sách theo dõi quá trình học sinh</span>
+              <span class="text-xs text-slate-500">Bao gồm cả học sinh trong danh sách lớp chưa đăng nhập</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                  <tr>
+                    <th class="px-4 py-3">Họ và tên</th>
+                    <th class="px-4 py-3">Lớp</th>
+                    <th class="px-4 py-3">Trạng thái</th>
+                    <th class="px-4 py-3">Streak</th>
+                    <th class="px-4 py-3">XP</th>
+                    <th class="px-4 py-3">Số câu</th>
+                    <th class="px-4 py-3">Tỷ lệ đúng</th>
+                    <th class="px-4 py-3 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherStudentTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Biểu đồ lỗi sai toàn lớp -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-800 mb-3">Tỷ lệ đúng của lớp theo từng chương (%)</h3>
+              <canvas id="teacherChapterChart" height="210"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-800 mb-3">Phân bố nhóm lỗi sai phổ biến của lớp</h3>
+              <canvas id="teacherErrorChart" height="210"></canvas>
+            </div>
           </div>
         </div>
 
-        <!-- KPI tổng quan lớp -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Tổng học sinh</div>
-            <div id="tTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Tổng lượt làm câu</div>
-            <div id="tTotalAttempts" class="text-2xl font-extrabold text-blue-600 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Tỷ lệ đúng TB lớp</div>
-            <div id="tClassAccuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Thời gian TB / câu</div>
-            <div id="tClassAvgTime" class="text-2xl font-extrabold text-indigo-600 mt-1">0s</div>
+        <!-- SUB-TAB 3.2: NHẬP DANH SÁCH HỌC SINH -->
+        <div id="teacher-sub-roster" class="hidden teacher-subpanel space-y-6">
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Form thêm danh sách học sinh hàng loạt -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Thêm học sinh vào danh sách lớp</h3>
+                <p class="text-xs text-slate-500 mt-1">Có thể nhập 1 em hoặc dán cả cột tên từ Excel/VnEdu (mỗi dòng 1 họ tên). Khi học sinh đăng nhập lần đầu sẽ chọn đúng tên mình trong danh sách.</p>
+              </div>
+              <form id="addRosterForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tên lớp (VD: 10A1, 10A8...)</label>
+                  <input id="rosterClassInput" type="text" required placeholder="VD: 10A1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Danh sách Họ và tên (mỗi học sinh 1 dòng)</label>
+                  <textarea id="rosterNamesTextarea" rows="7" required placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Hoàng Cường" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"></textarea>
+                </div>
+                <button type="submit" id="btnSaveRoster" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">💾 Lưu vào danh sách lớp</button>
+              </form>
+            </div>
+
+            <!-- Danh sách học sinh đã nhập -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-800">Danh sách đã tạo</span>
+                <select id="rosterFilterSelect" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                  <option value="ALL">Tất cả lớp</option>
+                </select>
+              </div>
+              <div class="overflow-y-auto max-h-[420px] divide-y divide-slate-100" id="rosterListContainer"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Bảng danh sách học sinh theo lớp -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
-            <span class="font-bold text-sm text-slate-800">Danh sách theo dõi quá trình học sinh</span>
-            <span class="text-xs text-slate-500">Bấm "Xem chi tiết" để xem biểu đồ lỗi sai của từng em</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
-                <tr>
-                  <th class="px-4 py-3">Họ và tên</th>
-                  <th class="px-4 py-3">Lớp</th>
-                  <th class="px-4 py-3">Streak</th>
-                  <th class="px-4 py-3">XP</th>
-                  <th class="px-4 py-3">Số câu</th>
-                  <th class="px-4 py-3">Tỷ lệ đúng</th>
-                  <th class="px-4 py-3">Hoạt động gần nhất</th>
-                  <th class="px-4 py-3 text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="teacherStudentTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
+        <!-- SUB-TAB 3.3: QUẢN LÝ NGÂN HÀNG CÂU HỎI -->
+        <div id="teacher-sub-questions" class="hidden teacher-subpanel space-y-6">
+          <div class="grid lg:grid-cols-12 gap-5">
+            <!-- Form thêm câu hỏi mới -->
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">+ Thêm câu hỏi mới vào ứng dụng</h3>
+                <p class="text-xs text-slate-500 mt-1">Câu hỏi lưu xong sẽ hiển thị ngay trên màn hình luyện tập của toàn bộ học sinh.</p>
+              </div>
 
-        <!-- Biểu đồ lỗi sai toàn lớp -->
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">Tỷ lệ đúng của lớp theo từng chương (%)</h3>
-            <canvas id="teacherChapterChart" height="210"></canvas>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">Phân bố nhóm lỗi sai phổ biến của lớp</h3>
-            <canvas id="teacherErrorChart" height="210"></canvas>
+              <form id="addQuestionForm" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Chương / Chuyên đề</label>
+                    <input id="qChapterInput" list="chapterSuggestions" required placeholder="VD: Động học" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                    <datalist id="chapterSuggestions">
+                      <option value="Động học">
+                      <option value="Động lực học">
+                      <option value="Năng lượng & Công">
+                      <option value="Động lượng">
+                      <option value="Chuyển động tròn">
+                    </datalist>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Dạng câu hỏi (GDPT 2018)</label>
+                    <select id="qTypeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                      <option value="mcq">Trắc nghiệm 4 lựa chọn</option>
+                      <option value="tf">Trắc nghiệm Đúng / Sai (4 ý)</option>
+                      <option value="short">Trả lời ngắn (Nhập số)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung câu hỏi</label>
+                  <textarea id="qTextInput" rows="3" required placeholder="Nhập đề bài vật lí..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Vùng nhập phương án động theo dạng câu hỏi -->
+                <div id="qMcqFields" class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-slate-700">Nhập 4 phương án và tích chọn đáp án đúng:</div>
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="newMcqCorrect" value="0" checked class="w-4 h-4 text-blue-600" />
+                    <span class="text-xs font-bold w-4">A.</span>
+                    <input id="qOpt0" type="text" placeholder="Phương án A" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="newMcqCorrect" value="1" class="w-4 h-4 text-blue-600" />
+                    <span class="text-xs font-bold w-4">B.</span>
+                    <input id="qOpt1" type="text" placeholder="Phương án B" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="newMcqCorrect" value="2" class="w-4 h-4 text-blue-600" />
+                    <span class="text-xs font-bold w-4">C.</span>
+                    <input id="qOpt2" type="text" placeholder="Phương án C" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="newMcqCorrect" value="3" class="w-4 h-4 text-blue-600" />
+                    <span class="text-xs font-bold w-4">D.</span>
+                    <input id="qOpt3" type="text" placeholder="Phương án D" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                  </div>
+                </div>
+
+                <div id="qTfFields" class="hidden space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-slate-700">Nhập 4 mệnh đề và chọn Đúng/Sai cho từng ý:</div>
+                  <div class="flex items-center gap-2">
+                    <input id="qTfSt0" type="text" placeholder="a) Mệnh đề 1..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                    <select id="qTfAns0" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"><option value="true">Đúng</option><option value="false">Sai</option></select>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="qTfSt1" type="text" placeholder="b) Mệnh đề 2..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                    <select id="qTfAns1" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"><option value="true">Đúng</option><option value="false">Sai</option></select>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="qTfSt2" type="text" placeholder="c) Mệnh đề 3..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                    <select id="qTfAns2" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"><option value="true">Đúng</option><option value="false">Sai</option></select>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="qTfSt3" type="text" placeholder="d) Mệnh đề 4..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                    <select id="qTfAns3" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"><option value="true">Đúng</option><option value="false">Sai</option></select>
+                  </div>
+                </div>
+
+                <div id="qShortFields" class="hidden space-y-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <label class="block text-xs font-bold text-slate-700">Đáp án số chính xác (dùng dấu chấm cho số thập phân, VD: 1.5)</label>
+                  <input id="qShortAnsInput" type="text" placeholder="VD: 20 hoặc 1.5" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Gợi ý bước 1 (công thức/hướng dẫn)</label>
+                    <input id="qHint1Input" type="text" placeholder="VD: Áp dụng v = v₀ + a.t" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Gợi ý bước 2 (thay số)</label>
+                    <input id="qHint2Input" type="text" placeholder="VD: Thay v₀ = 10, a = 2, t = 5" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Lời giải chi tiết sau khi nộp</label>
+                    <input id="qExplanationInput" type="text" required placeholder="VD: v = 10 + 2×5 = 20 m/s." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nhãn chẩn đoán lỗi sai</label>
+                    <select id="qErrorTagSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                      <option value="Lỗi công thức/tính toán">Lỗi công thức/tính toán</option>
+                      <option value="Lỗi đổi đơn vị">Lỗi đổi đơn vị</option>
+                      <option value="Hiểu nhầm bản chất vật lí">Hiểu nhầm bản chất vật lí</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" id="btnSaveQuestion" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">➕ Đưa câu hỏi vào ứng dụng</button>
+              </form>
+            </div>
+
+            <!-- Danh sách câu hỏi hiện có -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-800">Danh sách câu hỏi trong hệ thống</span>
+                <select id="qBankFilterSelect" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                  <option value="ALL">Tất cả chuyên đề</option>
+                </select>
+              </div>
+              <div id="questionBankListContainer" class="p-4 overflow-y-auto max-h-[560px] space-y-3"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -446,16 +601,14 @@
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, addDoc, updateDoc,
-      collection, query, where, getDocs, serverTimestamp
+      getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+      collection, query, where, getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // BƯỚC CẤU HÌNH DUY NHẤT BẠN CẦN ĐIỀN:
-    // 1. Dán bộ mã firebaseConfig lấy từ Firebase Console vào đây.
-    // 2. Điền đúng địa chỉ Gmail Giáo viên vào danh sách TEACHER_EMAILS.
+    // CẤU HÌNH FIREBASE & EMAIL GIÁO VIÊN
     // =========================================================================
-const firebaseConfig = {
+    const firebaseConfig = {
       apiKey: "AIzaSyB4MFJoxWlg1Ji5n9lcrhSZqb4TGfvrvcQ",
       authDomain: "physicgo10.firebaseapp.com",
       projectId: "physicgo10",
@@ -478,11 +631,10 @@ const firebaseConfig = {
       db = getFirestore(app);
     }
 
-    // ==================== NGÂN HÀNG 15 CÂU HỎI VẬT LÍ 10 (GDPT 2018) ====================
-    const QUESTIONS = [
-      // CHƯƠNG 1: ĐỘNG HỌC
+    // ==================== NGÂN HÀNG 15 CÂU HỎI MẶC ĐỊNH VẬT LÍ 10 ====================
+    const DEFAULT_QUESTIONS = [
       {
-        id: "DH1", chapter: "Động học", type: "mcq",
+        id: "DH1", chapter: "Động học", type: "mcq", isBuiltIn: true,
         text: "Một ô tô chạy với tốc độ 72 km/h. Đổi sang đơn vị m/s, tốc độ của ô tô là bao nhiêu?",
         options: ["15 m/s", "20 m/s", "25 m/s", "36 m/s"],
         answer: 1,
@@ -492,7 +644,7 @@ const firebaseConfig = {
         errorTag: "Lỗi đổi đơn vị"
       },
       {
-        id: "DH2", chapter: "Động học", type: "mcq",
+        id: "DH2", chapter: "Động học", type: "mcq", isBuiltIn: true,
         text: "Một xe máy đang chạy với vận tốc 10 m/s thì tăng tốc đều với gia tốc 2 m/s² trong 5 giây. Vận tốc của xe sau 5 giây là:",
         options: ["15 m/s", "20 m/s", "25 m/s", "30 m/s"],
         answer: 1,
@@ -502,7 +654,7 @@ const firebaseConfig = {
         errorTag: "Lỗi công thức/tính toán"
       },
       {
-        id: "DH3", chapter: "Động học", type: "tf",
+        id: "DH3", chapter: "Động học", type: "tf", isBuiltIn: true,
         text: "Một vật được thả rơi tự do không vận tốc đầu từ độ cao 45 m so với mặt đất. Lấy g = 10 m/s². Xét tính Đúng/Sai của các nhận định sau:",
         statements: [
           "a) Gia tốc của vật tăng đều theo thời gian rơi.",
@@ -517,7 +669,7 @@ const firebaseConfig = {
         errorTag: "Hiểu nhầm bản chất vật lí"
       },
       {
-        id: "DH4", chapter: "Động học", type: "short",
+        id: "DH4", chapter: "Động học", type: "short", isBuiltIn: true,
         text: "Một đoàn tàu đang chạy với vận tốc 54 km/h thì hãm phanh chuyển động thẳng chậm dần đều và dừng hẳn sau 10 giây. Độ lớn gia tốc của tàu bằng bao nhiêu m/s²? (Nhập số thập phân, dùng dấu chấm)",
         answer: "1.5",
         hint1: "Đổi vận tốc ban đầu 54 km/h sang m/s trước khi tính gia tốc.",
@@ -526,7 +678,7 @@ const firebaseConfig = {
         errorTag: "Lỗi đổi đơn vị"
       },
       {
-        id: "DH5", chapter: "Động học", type: "mcq",
+        id: "DH5", chapter: "Động học", type: "mcq", isBuiltIn: true,
         text: "Trên đồ thị vận tốc - thời gian (v - t) của chuyển động thẳng biến đổi đều, độ dốc (hệ số góc) của đường thẳng biểu diễn đại lượng nào?",
         options: ["Quãng đường đi được", "Độ dịch chuyển", "Gia tốc của vật", "Thời gian chuyển động"],
         answer: 2,
@@ -535,10 +687,8 @@ const firebaseConfig = {
         explanation: "Độ dốc của đồ thị v - t chính là gia tốc a = Δv / Δt.",
         errorTag: "Hiểu nhầm bản chất vật lí"
       },
-
-      // CHƯƠNG 2: ĐỘNG LỰC HỌC
       {
-        id: "DL1", chapter: "Động lực học", type: "mcq",
+        id: "DL1", chapter: "Động lực học", type: "mcq", isBuiltIn: true,
         text: "Hai lực đồng quy có độ lớn F₁ = 6 N và F₂ = 8 N hợp với nhau một góc 90°. Độ lớn hợp lực của hai lực này là:",
         options: ["2 N", "10 N", "14 N", "48 N"],
         answer: 1,
@@ -548,7 +698,7 @@ const firebaseConfig = {
         errorTag: "Lỗi công thức/tính toán"
       },
       {
-        id: "DL2", chapter: "Động lực học", type: "mcq",
+        id: "DL2", chapter: "Động lực học", type: "mcq", isBuiltIn: true,
         text: "Tác dụng một lực không đổi F = 20 N theo phương ngang lên một vật khối lượng 4 kg đang đứng yên trên mặt phẳng ngang không ma sát. Gia tốc của vật là:",
         options: ["0,2 m/s²", "5 m/s²", "16 m/s²", "80 m/s²"],
         answer: 1,
@@ -558,7 +708,7 @@ const firebaseConfig = {
         errorTag: "Lỗi công thức/tính toán"
       },
       {
-        id: "DL3", chapter: "Động lực học", type: "tf",
+        id: "DL3", chapter: "Động lực học", type: "tf", isBuiltIn: true,
         text: "Xét các phát biểu về ba định luật Newton và lực ma sát. Chọn Đúng hoặc Sai cho mỗi ý:",
         statements: [
           "a) Nếu không có lực tác dụng lên vật thì vật không thể chuyển động.",
@@ -573,7 +723,7 @@ const firebaseConfig = {
         errorTag: "Hiểu nhầm bản chất vật lí"
       },
       {
-        id: "DL4", chapter: "Động lực học", type: "short",
+        id: "DL4", chapter: "Động lực học", type: "short", isBuiltIn: true,
         text: "Một thùng hàng khối lượng 10 kg trượt trên sàn ngang với hệ số ma sát trượt μ = 0,2. Lấy g = 10 m/s². Độ lớn lực ma sát trượt tác dụng lên thùng bằng bao nhiêu Newton (N)?",
         answer: "20",
         hint1: "Trên mặt sàn nằm ngang, áp lực N có độ lớn bằng trọng lượng P = m.g.",
@@ -582,7 +732,7 @@ const firebaseConfig = {
         errorTag: "Lỗi công thức/tính toán"
       },
       {
-        id: "DL5", chapter: "Động lực học", type: "mcq",
+        id: "DL5", chapter: "Động lực học", type: "mcq", isBuiltIn: true,
         text: "Hành khách ngồi trên xe buýt bị ngã chúi về phía trước khi xe phanh gấp là do hiện tượng nào?",
         options: ["Lực ma sát tăng đột ngột", "Quán tính của người", "Trọng lực tăng lên", "Phản lực của ghế đẩy tới"],
         answer: 1,
@@ -591,10 +741,8 @@ const firebaseConfig = {
         explanation: "Do quán tính, thân người tiếp tục chuyển động về phía trước khi xe đột ngột giảm tốc.",
         errorTag: "Hiểu nhầm bản chất vật lí"
       },
-
-      // CHƯƠNG 3: NĂNG LƯỢNG & CÔNG
       {
-        id: "NL1", chapter: "Năng lượng & Công", type: "mcq",
+        id: "NL1", chapter: "Năng lượng & Công", type: "mcq", isBuiltIn: true,
         text: "Một người kéo một vật trượt thẳng trên sàn ngang một đoạn 5 m bằng lực kéo không đổi 40 N hợp với phương ngang góc 60°. Công của lực kéo là:",
         options: ["50 J", "100 J", "173,2 J", "200 J"],
         answer: 1,
@@ -604,7 +752,7 @@ const firebaseConfig = {
         errorTag: "Lỗi công thức/tính toán"
       },
       {
-        id: "NL2", chapter: "Năng lượng & Công", type: "mcq",
+        id: "NL2", chapter: "Năng lượng & Công", type: "mcq", isBuiltIn: true,
         text: "Một động cơ thực hiện một công 12 kJ trong thời gian 1 phút. Công suất của động cơ là:",
         options: ["20 W", "200 W", "1200 W", "720 W"],
         answer: 1,
@@ -614,7 +762,7 @@ const firebaseConfig = {
         errorTag: "Lỗi đổi đơn vị"
       },
       {
-        id: "NL3", chapter: "Năng lượng & Công", type: "tf",
+        id: "NL3", chapter: "Năng lượng & Công", type: "tf", isBuiltIn: true,
         text: "Một vật khối lượng 2 kg được thả rơi tự do từ độ cao 10 m so với mặt đất (chọn mốc thế năng tại mặt đất, g = 10 m/s², bỏ qua sức cản không khí). Xét các nhận định sau:",
         statements: [
           "a) Thế năng của vật ở vị trí thả là 200 J.",
@@ -629,7 +777,7 @@ const firebaseConfig = {
         errorTag: "Hiểu nhầm bản chất vật lí"
       },
       {
-        id: "NL4", chapter: "Năng lượng & Công", type: "short",
+        id: "NL4", chapter: "Năng lượng & Công", type: "short", isBuiltIn: true,
         text: "Một vật khối lượng 500 g đang chuyển động với tốc độ 4 m/s. Động năng của vật bằng bao nhiêu Jun (J)?",
         answer: "4",
         hint1: "Chú ý đổi khối lượng từ gam (g) sang kilôgam (kg): 500 g = 0,5 kg.",
@@ -638,7 +786,7 @@ const firebaseConfig = {
         errorTag: "Lỗi đổi đơn vị"
       },
       {
-        id: "NL5", chapter: "Năng lượng & Công", type: "mcq",
+        id: "NL5", chapter: "Năng lượng & Công", type: "mcq", isBuiltIn: true,
         text: "Trường hợp nào sau đây lực tác dụng KHÔNG thực hiện công cơ học?",
         options: ["Trọng lực tác dụng lên quả táo đang rơi", "Lực kéo xe trượt trên đường ngang", "Trọng lực tác dụng lên vật trượt trên mặt sàn nằm ngang", "Lực ma sát làm xe đang chạy chậm lại"],
         answer: 2,
@@ -650,12 +798,13 @@ const firebaseConfig = {
     ];
 
     // ==================== TRẠNG THÁI ỨNG DỤNG ====================
-    let currentUser = null;        // { uid, email, displayName, className, role, xp, streak, lastActiveDate, wrongIds[] }
-    let myLogs = [];               // Nhật ký làm bài của người dùng hiện tại
-    let allUsersCache = [];        // Cache danh sách học sinh (chỉ giáo viên tải)
-    let allLogsCache = [];         // Cache toàn bộ nhật ký (chỉ giáo viên tải)
+    let currentUser = null;
+    let myLogs = [];
+    let allQuestions = [...DEFAULT_QUESTIONS];
+    let rosterList = [];
+    let allUsersCache = [];
+    let allLogsCache = [];
 
-    // Trạng thái Quiz
     let activeQuiz = {
       chapter: "",
       questions: [],
@@ -666,33 +815,26 @@ const firebaseConfig = {
       answered: false
     };
 
-    // Biểu đồ Chart.js
     const charts = {};
 
     // ==================== DỮ LIỆU MẪU CHO CHẾ ĐỘ DEMO ====================
-    const DEMO_STORAGE_KEY = "physiquest10_demo_v1";
+    const DEMO_STORAGE_KEY = "physiquest10_demo_v2";
     function getDemoStore() {
       const raw = localStorage.getItem(DEMO_STORAGE_KEY);
       if (raw) return JSON.parse(raw);
       const today = new Date().toISOString().slice(0, 10);
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
       const initial = {
         users: [
           { uid: "demo_hs1", email: "minhkhang@demo.vn", displayName: "Nguyễn Minh Khang", className: "10A1", role: "student", xp: 140, streak: 3, lastActiveDate: today, wrongIds: ["DH4", "NL4"] },
-          { uid: "demo_hs2", email: "thaoanh@demo.vn", displayName: "Trần Thảo Anh", className: "10A1", role: "student", xp: 210, streak: 5, lastActiveDate: today, wrongIds: ["DL3"] },
-          { uid: "demo_hs3", email: "quocbao@demo.vn", displayName: "Lê Quốc Bảo", className: "10A2", role: "student", xp: 60, streak: 1, lastActiveDate: yesterday, wrongIds: ["DH1", "DH4", "DL2"] },
           { uid: "demo_gv", email: "giaovien@demo.vn", displayName: "Cô Thư (Giáo viên)", className: "Giáo viên", role: "teacher", xp: 0, streak: 1, lastActiveDate: today, wrongIds: [] }
         ],
+        roster: [
+          { id: "r1", fullName: "Nguyễn Minh Khang", className: "10A1", claimedByUid: "demo_hs1" },
+          { id: "r2", fullName: "Trần Thảo Anh", className: "10A1", claimedByUid: null }
+        ],
+        customQuestions: [],
         logs: [
-          { uid: "demo_hs1", studentName: "Nguyễn Minh Khang", className: "10A1", questionId: "DH1", chapter: "Động học", isCorrect: true, timeSpentSec: 18, hintsUsed: 0, errorTag: "", createdAt: Date.now() - 3600000 * 4 },
-          { uid: "demo_hs1", studentName: "Nguyễn Minh Khang", className: "10A1", questionId: "DH4", chapter: "Động học", isCorrect: false, timeSpentSec: 42, hintsUsed: 1, errorTag: "Lỗi đổi đơn vị", createdAt: Date.now() - 3600000 * 3 },
-          { uid: "demo_hs1", studentName: "Nguyễn Minh Khang", className: "10A1", questionId: "DL1", chapter: "Động lực học", isCorrect: true, timeSpentSec: 25, hintsUsed: 0, errorTag: "", createdAt: Date.now() - 3600000 * 2 },
-          { uid: "demo_hs1", studentName: "Nguyễn Minh Khang", className: "10A1", questionId: "NL4", chapter: "Năng lượng & Công", isCorrect: false, timeSpentSec: 36, hintsUsed: 2, errorTag: "Lỗi đổi đơn vị", createdAt: Date.now() - 3600000 },
-          { uid: "demo_hs2", studentName: "Trần Thảo Anh", className: "10A1", questionId: "DH2", chapter: "Động học", isCorrect: true, timeSpentSec: 15, hintsUsed: 0, errorTag: "", createdAt: Date.now() - 7200000 },
-          { uid: "demo_hs2", studentName: "Trần Thảo Anh", className: "10A1", questionId: "DL3", chapter: "Động lực học", isCorrect: false, timeSpentSec: 48, hintsUsed: 1, errorTag: "Hiểu nhầm bản chất vật lí", createdAt: Date.now() - 5000000 },
-          { uid: "demo_hs2", studentName: "Trần Thảo Anh", className: "10A1", questionId: "NL1", chapter: "Năng lượng & Công", isCorrect: true, timeSpentSec: 22, hintsUsed: 0, errorTag: "", createdAt: Date.now() - 2000000 },
-          { uid: "demo_hs3", studentName: "Lê Quốc Bảo", className: "10A2", questionId: "DH1", chapter: "Động học", isCorrect: false, timeSpentSec: 30, hintsUsed: 0, errorTag: "Lỗi đổi đơn vị", createdAt: Date.now() - 86400000 },
-          { uid: "demo_hs3", studentName: "Lê Quốc Bảo", className: "10A2", questionId: "DL2", chapter: "Động lực học", isCorrect: false, timeSpentSec: 35, hintsUsed: 1, errorTag: "Lỗi công thức/tính toán", createdAt: Date.now() - 86000000 }
+          { uid: "demo_hs1", studentName: "Nguyễn Minh Khang", className: "10A1", questionId: "DH1", chapter: "Động học", isCorrect: true, timeSpentSec: 18, hintsUsed: 0, errorTag: "", createdAt: Date.now() - 3600000 }
         ]
       };
       localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(initial));
@@ -722,13 +864,40 @@ const firebaseConfig = {
       el.classList.remove("hidden");
     }
 
+    // ==================== TẢI NGÂN HÀNG CÂU HỎI & DANH SÁCH LỚP ====================
+    async function loadSharedQuestionsAndRoster() {
+      if (IS_DEMO_MODE) {
+        const store = getDemoStore();
+        allQuestions = [...DEFAULT_QUESTIONS, ...(store.customQuestions || [])];
+        rosterList = store.roster || [];
+        return;
+      }
+      try {
+        const qSnap = await getDocs(collection(db, "questions"));
+        const customQs = qSnap.docs.map(d => ({ id: d.id, ...d.data(), isBuiltIn: false }));
+        allQuestions = [...DEFAULT_QUESTIONS, ...customQs];
+      } catch (e) {
+        console.warn("Chưa tải được câu hỏi tùy chỉnh:", e);
+        allQuestions = [...DEFAULT_QUESTIONS];
+      }
+
+      try {
+        const rSnap = await getDocs(collection(db, "roster"));
+        rosterList = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        console.warn("Chưa tải được danh sách lớp:", e);
+        rosterList = [];
+      }
+    }
+
     // ==================== KHỞI ĐỘNG & PHÂN LUỒNG ĐĂNG NHẬP ====================
     if (IS_DEMO_MODE) {
       $("demoBanner").classList.remove("hidden");
       $("firebaseAuthBox").classList.add("hidden");
       $("demoAuthBox").classList.remove("hidden");
 
-      const loginDemoAs = (uid) => {
+      const loginDemoAs = async (uid) => {
+        await loadSharedQuestionsAndRoster();
         const store = getDemoStore();
         currentUser = store.users.find(u => u.uid === uid);
         myLogs = store.logs.filter(l => l.uid === uid).sort((a, b) => b.createdAt - a.createdAt);
@@ -739,7 +908,6 @@ const firebaseConfig = {
       $("btnSwitchDemoStudent").onclick = () => loginDemoAs("demo_hs1");
       $("btnSwitchDemoTeacher").onclick = () => loginDemoAs("demo_gv");
     } else {
-      // Lắng nghe trạng thái đăng nhập Firebase thật
       onAuthStateChanged(auth, async (fbUser) => {
         if (!fbUser) {
           currentUser = null;
@@ -748,6 +916,7 @@ const firebaseConfig = {
           $("authView").classList.remove("hidden");
           return;
         }
+        await loadSharedQuestionsAndRoster();
         await loadOrCreateUserProfile(fbUser);
       });
 
@@ -809,21 +978,82 @@ const firebaseConfig = {
         await fetchMyLogs();
         enterApp();
       } else {
-        // Học sinh đăng nhập lần đầu -> hiện modal nhập Họ tên & Lớp
+        // Học sinh đăng nhập lần đầu -> hiện modal chọn Lớp & Tên từ danh sách giáo viên đã nhập
         $("authView").classList.add("hidden");
+        const defaultClasses = ["10A1","10A2","10A3","10A4","10A5","10A6","10A7","10A8","10A9","10A10"];
+        const rosterClasses = rosterList.map(r => r.className).filter(Boolean);
+        const mergedClasses = Array.from(new Set([...rosterClasses, ...defaultClasses]));
+
+        const classSelect = $("selectClassName");
+        classSelect.innerHTML = `<option value="">-- Chọn lớp của em --</option>` +
+          mergedClasses.map(c => `<option value="${c}">${c}</option>`).join("");
+
         $("inputFullName").value = fbUser.displayName || "";
+        $("rosterSelectWrapper").classList.add("hidden");
+        $("manualNameWrapper").classList.remove("hidden");
+
+        classSelect.onchange = () => {
+          const chosenClass = classSelect.value;
+          const unclaimedInClass = rosterList.filter(r => r.className === chosenClass && !r.claimedByUid);
+          if (unclaimedInClass.length > 0) {
+            $("rosterSelectWrapper").classList.remove("hidden");
+            $("selectRosterStudent").innerHTML =
+              `<option value="">-- Chọn họ và tên của em --</option>` +
+              unclaimedInClass.map(r => `<option value="${r.id}">${r.fullName}</option>`).join("") +
+              `<option value="__MANUAL__">+ Tên em chưa có trong danh sách (tự nhập)</option>`;
+            $("manualNameWrapper").classList.add("hidden");
+            $("inputFullName").required = false;
+          } else {
+            $("rosterSelectWrapper").classList.add("hidden");
+            $("manualNameWrapper").classList.remove("hidden");
+            $("inputFullName").required = true;
+          }
+        };
+
+        $("selectRosterStudent").onchange = () => {
+          const val = $("selectRosterStudent").value;
+          if (val === "__MANUAL__") {
+            $("manualNameWrapper").classList.remove("hidden");
+            $("inputFullName").required = true;
+            $("inputFullName").value = "";
+          } else if (val) {
+            $("manualNameWrapper").classList.add("hidden");
+            $("inputFullName").required = false;
+          }
+        };
+
         $("onboardingModal").classList.remove("hidden");
         $("onboardingForm").onsubmit = async (e) => {
           e.preventDefault();
+          const chosenClass = classSelect.value;
+          const rosterVal = $("selectRosterStudent").value;
+          let finalName = $("inputFullName").value.trim();
+          let matchedRosterId = null;
+
+          if (!$("rosterSelectWrapper").classList.contains("hidden") && rosterVal && rosterVal !== "__MANUAL__") {
+            const found = rosterList.find(r => r.id === rosterVal);
+            if (found) {
+              finalName = found.fullName;
+              matchedRosterId = found.id;
+            }
+          }
+          if (!finalName) return alert("Em hãy chọn hoặc nhập đầy đủ họ và tên nhé!");
+
           currentUser = {
             uid: fbUser.uid,
             email: fbUser.email,
-            displayName: $("inputFullName").value.trim(),
-            className: $("selectClassName").value,
+            displayName: finalName,
+            className: chosenClass,
+            rosterId: matchedRosterId || "",
             role: "student",
             xp: 0, streak: 1, lastActiveDate: getTodayStr(), wrongIds: []
           };
           await setDoc(userRef, currentUser);
+          if (matchedRosterId) {
+            try {
+              await updateDoc(doc(db, "roster", matchedRosterId), { claimedByUid: fbUser.uid });
+            } catch (err) { console.warn("Roster claim warning:", err); }
+          }
           $("onboardingModal").classList.add("hidden");
           await fetchMyLogs();
           enterApp();
@@ -897,7 +1127,7 @@ const firebaseConfig = {
       if (tabName === "teacher" && currentUser?.role === "teacher") loadTeacherDashboard();
     }
 
-    // ==================== TRANG CHỦ HỌC SINH ====================
+    // ==================== TRANG CHỦ HỌC SINH (RENDER CHUYÊN ĐỀ ĐỘNG) ====================
     function renderHomeStats() {
       $("statStreak").textContent = currentUser.streak || 0;
       $("statXP").textContent = currentUser.xp || 0;
@@ -917,22 +1147,50 @@ const firebaseConfig = {
         $("btnStartWrongReview").disabled = true;
         $("wrongReviewDesc").textContent = "Tuyệt vời! Hiện em không còn câu sai tồn đọng nào.";
       }
+
+      // Render thẻ chuyên đề động từ allQuestions
+      const chapters = Array.from(new Set(allQuestions.map(q => q.chapter)));
+      const colors = [
+        { badge: "bg-blue-50 text-blue-700", btn: "bg-blue-600 hover:bg-blue-700", border: "hover:border-blue-400" },
+        { badge: "bg-indigo-50 text-indigo-700", btn: "bg-indigo-600 hover:bg-indigo-700", border: "hover:border-indigo-400" },
+        { badge: "bg-emerald-50 text-emerald-700", btn: "bg-emerald-600 hover:bg-emerald-700", border: "hover:border-emerald-400" },
+        { badge: "bg-purple-50 text-purple-700", btn: "bg-purple-600 hover:bg-purple-700", border: "hover:border-purple-400" },
+        { badge: "bg-amber-50 text-amber-700", btn: "bg-amber-600 hover:bg-amber-700", border: "hover:border-amber-400" }
+      ];
+      const grid = $("chapterCardsGrid");
+      grid.innerHTML = chapters.map((ch, idx) => {
+        const qs = allQuestions.filter(q => q.chapter === ch);
+        const c = colors[idx % colors.length];
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between ${c.border} transition">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-2.5 py-1 rounded-lg ${c.badge} text-xs font-bold">Chuyên đề ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-400">${qs.length} câu hỏi</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-2.5">${ch}</h3>
+              <p class="text-xs text-slate-500 mt-1">Luyện tập trắc nghiệm nhiều lựa chọn, Đúng/Sai và trả lời ngắn.</p>
+            </div>
+            <button data-chapter="${ch}" class="btn-start-quiz mt-4 w-full py-2.5 rounded-xl ${c.btn} text-white font-bold text-sm transition">Bắt đầu luyện tập</button>
+          </div>`;
+      }).join("");
+
+      document.querySelectorAll(".btn-start-quiz").forEach(btn => {
+        btn.onclick = () => {
+          const chapter = btn.dataset.chapter;
+          const pool = allQuestions.filter(q => q.chapter === chapter);
+          const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+          startQuiz(chapter, shuffled);
+        };
+      });
     }
 
-    // ==================== ENGINE LÀM BÀI (3 DẠNG GDPT 2018) ====================
-    document.querySelectorAll(".btn-start-quiz").forEach(btn => {
-      btn.onclick = () => {
-        const chapter = btn.dataset.chapter;
-        const qs = QUESTIONS.filter(q => q.chapter === chapter);
-        startQuiz(chapter, qs);
-      };
-    });
-
     $("btnStartWrongReview").onclick = () => {
-      const qs = QUESTIONS.filter(q => (currentUser.wrongIds || []).includes(q.id));
+      const qs = allQuestions.filter(q => (currentUser.wrongIds || []).includes(q.id));
       if (qs.length) startQuiz("Ôn tập câu từng sai", qs);
     };
 
+    // ==================== ENGINE LÀM BÀI ====================
     function startQuiz(chapterTitle, qs) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       $("quizPanel").classList.remove("hidden");
@@ -965,11 +1223,15 @@ const firebaseConfig = {
         tf: "Phần II • Trắc nghiệm Đúng / Sai (4 mệnh đề)",
         short: "Phần III • Trả lời ngắn"
       };
-      $("quizTypeBadge").textContent = typeMap[q.type];
+      $("quizTypeBadge").textContent = typeMap[q.type] || "Câu hỏi";
 
       $("hintBox").classList.add("hidden");
       $("hintBox").innerHTML = "";
-      $("btnHint1").classList.remove("hidden");
+      if (q.hint1) {
+        $("btnHint1").classList.remove("hidden");
+      } else {
+        $("btnHint1").classList.add("hidden");
+      }
       $("btnHint2").classList.add("hidden");
       $("feedbackBox").classList.add("hidden");
       $("btnSubmitAnswer").classList.remove("hidden");
@@ -980,7 +1242,7 @@ const firebaseConfig = {
 
       if (q.type === "mcq") {
         const labels = ["A", "B", "C", "D"];
-        q.options.forEach((opt, idx) => {
+        (q.options || []).forEach((opt, idx) => {
           area.innerHTML += `
             <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition bg-white">
               <input type="radio" name="mcqOpt" value="${idx}" class="w-4 h-4 text-blue-600" />
@@ -989,7 +1251,7 @@ const firebaseConfig = {
             </label>`;
         });
       } else if (q.type === "tf") {
-        q.statements.forEach((st, idx) => {
+        (q.statements || []).forEach((st, idx) => {
           area.innerHTML += `
             <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span class="text-sm text-slate-800">${st}</span>
@@ -1015,7 +1277,7 @@ const firebaseConfig = {
       $("hintBox").classList.remove("hidden");
       $("hintBox").innerHTML = `<div><span class="font-bold">Gợi ý 1:</span> ${q.hint1}</div>`;
       $("btnHint1").classList.add("hidden");
-      $("btnHint2").classList.remove("hidden");
+      if (q.hint2) $("btnHint2").classList.remove("hidden");
     };
 
     $("btnHint2").onclick = () => {
@@ -1056,10 +1318,10 @@ const firebaseConfig = {
       fb.classList.remove("hidden");
       if (isCorrect) {
         fb.className = "mt-5 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-950 text-sm leading-relaxed";
-        fb.innerHTML = `<div class="font-extrabold text-emerald-700 mb-1">Chính xác! (+15 XP)</div><div>${q.explanation}</div>`;
+        fb.innerHTML = `<div class="font-extrabold text-emerald-700 mb-1">Chính xác! (+15 XP)</div><div>${q.explanation || ""}</div>`;
       } else {
         fb.className = "mt-5 p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-950 text-sm leading-relaxed";
-        fb.innerHTML = `<div class="font-extrabold text-rose-700 mb-1">Chưa chính xác • Chẩn đoán: ${q.errorTag}</div><div><b>Giải thích:</b> ${q.explanation}</div>`;
+        fb.innerHTML = `<div class="font-extrabold text-rose-700 mb-1">Chưa chính xác • Chẩn đoán: ${q.errorTag || "Cần xem lại"}</div><div><b>Giải thích:</b> ${q.explanation || ""}</div>`;
       }
 
       $("btnSubmitAnswer").classList.add("hidden");
@@ -1090,11 +1352,10 @@ const firebaseConfig = {
         isCorrect,
         timeSpentSec,
         hintsUsed,
-        errorTag: isCorrect ? "" : q.errorTag,
+        errorTag: isCorrect ? "" : (q.errorTag || "Lỗi công thức/tính toán"),
         createdAt: Date.now()
       };
 
-      // Cập nhật hồ sơ người dùng (XP, Streak, WrongIds)
       const today = getTodayStr();
       const wrongSet = new Set(currentUser.wrongIds || []);
       if (isCorrect) {
@@ -1162,8 +1423,24 @@ const firebaseConfig = {
         </tr>`).join("");
     }
 
-    // ==================== TAB 3: QUẢN LÝ LỚP HỌC (GIÁO VIÊN) ====================
+    // ==================== TAB 3: QUẢN LÝ GIÁO VIÊN (3 SUB-TABS) ====================
+    document.querySelectorAll(".teacher-subtab").forEach(btn => {
+      btn.onclick = () => {
+        const sub = btn.dataset.subtab;
+        document.querySelectorAll(".teacher-subtab").forEach(b => {
+          b.classList.remove("subtab-active");
+          b.classList.add("subtab-inactive");
+        });
+        btn.classList.add("subtab-active");
+        btn.classList.remove("subtab-inactive");
+
+        document.querySelectorAll(".teacher-subpanel").forEach(p => p.classList.add("hidden"));
+        $("teacher-sub-" + sub).classList.remove("hidden");
+      };
+    });
+
     async function loadTeacherDashboard() {
+      await loadSharedQuestionsAndRoster();
       if (IS_DEMO_MODE) {
         const store = getDemoStore();
         allUsersCache = store.users.filter(u => u.role === "student");
@@ -1175,15 +1452,24 @@ const firebaseConfig = {
         allLogsCache = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       }
 
+      $("rosterCountLabel").textContent = rosterList.length;
+      $("questionCountLabel").textContent = allQuestions.length;
+
       // Cập nhật bộ lọc lớp
-      const classes = Array.from(new Set(allUsersCache.map(u => u.className).filter(Boolean))).sort();
+      const allClassNames = Array.from(new Set([
+        ...allUsersCache.map(u => u.className),
+        ...rosterList.map(r => r.className)
+      ].filter(Boolean))).sort();
+
       const select = $("teacherClassFilter");
       const prevVal = select.value;
-      select.innerHTML = `<option value="ALL">Tất cả các lớp (${allUsersCache.length} HS)</option>` +
-        classes.map(c => `<option value="${c}">Lớp ${c}</option>`).join("");
-      if (classes.includes(prevVal)) select.value = prevVal;
+      select.innerHTML = `<option value="ALL">Tất cả các lớp</option>` +
+        allClassNames.map(c => `<option value="${c}">Lớp ${c}</option>`).join("");
+      if (allClassNames.includes(prevVal)) select.value = prevVal;
 
       renderTeacherView();
+      renderRosterManager();
+      renderQuestionBankManager();
     }
 
     $("teacherClassFilter").onchange = renderTeacherView;
@@ -1191,25 +1477,34 @@ const firebaseConfig = {
 
     function renderTeacherView() {
       const selectedClass = $("teacherClassFilter").value;
-      const students = selectedClass === "ALL" ? allUsersCache : allUsersCache.filter(u => u.className === selectedClass);
-      const studentUids = new Set(students.map(s => s.uid));
-      const logs = allLogsCache.filter(l => studentUids.has(l.uid));
 
+      const activeStudents = selectedClass === "ALL" ? allUsersCache : allUsersCache.filter(u => u.className === selectedClass);
+      const activeUids = new Set(activeStudents.map(s => s.uid));
+      const claimedRosterIds = new Set(activeStudents.map(s => s.rosterId).filter(Boolean));
+
+      const unclaimedRoster = rosterList.filter(r =>
+        (selectedClass === "ALL" || r.className === selectedClass) &&
+        !r.claimedByUid &&
+        !claimedRosterIds.has(r.id) &&
+        !activeStudents.some(s => s.displayName.toLowerCase() === r.fullName.toLowerCase() && s.className === r.className)
+      );
+
+      const logs = allLogsCache.filter(l => activeUids.has(l.uid));
       const totalAttempts = logs.length;
       const correctAttempts = logs.filter(l => l.isCorrect).length;
       const classAcc = totalAttempts ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
       const classAvgTime = totalAttempts ? Math.round(logs.reduce((s, l) => s + (l.timeSpentSec || 0), 0) / totalAttempts) : 0;
 
-      $("tTotalStudents").textContent = students.length;
+      $("tTotalStudents").textContent = activeStudents.length + unclaimedRoster.length;
       $("tTotalAttempts").textContent = totalAttempts;
       $("tClassAccuracy").textContent = classAcc + "%";
       $("tClassAvgTime").textContent = classAvgTime + "s";
 
       const tbody = $("teacherStudentTableBody");
-      if (!students.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400">Chưa có học sinh nào trong lớp này.</td></tr>`;
+      if (!activeStudents.length && !unclaimedRoster.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400">Chưa có học sinh nào trong lớp này. Hãy sang tab "Nhập danh sách học sinh" để thêm tên lớp!</td></tr>`;
       } else {
-        tbody.innerHTML = students.map(s => {
+        const activeRows = activeStudents.map(s => {
           const sLogs = logs.filter(l => l.uid === s.uid);
           const sCorrect = sLogs.filter(l => l.isCorrect).length;
           const sAcc = sLogs.length ? Math.round((sCorrect / sLogs.length) * 100) : 0;
@@ -1217,16 +1512,30 @@ const firebaseConfig = {
             <tr class="hover:bg-slate-50">
               <td class="px-4 py-3 font-bold text-slate-900">${s.displayName}</td>
               <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-bold text-xs">${s.className}</span></td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Đã tham gia</span></td>
               <td class="px-4 py-3 font-semibold text-orange-600">${s.streak || 0} 🔥</td>
               <td class="px-4 py-3 font-semibold text-blue-600">${s.xp || 0}</td>
               <td class="px-4 py-3">${sLogs.length}</td>
               <td class="px-4 py-3 font-bold ${sAcc >= 70 ? 'text-emerald-600' : sAcc >= 40 ? 'text-amber-600' : 'text-rose-600'}">${sAcc}%</td>
-              <td class="px-4 py-3 text-xs text-slate-500">${s.lastActiveDate || "Chưa có"}</td>
               <td class="px-4 py-3 text-right">
                 <button data-uid="${s.uid}" class="btn-view-student px-3 py-1 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition">Xem chi tiết</button>
               </td>
             </tr>`;
         }).join("");
+
+        const pendingRows = unclaimedRoster.map(r => `
+          <tr class="bg-slate-50/50 text-slate-500">
+            <td class="px-4 py-3 font-semibold text-slate-700">${r.fullName}</td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 font-bold text-xs">${r.className}</span></td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Chưa đăng nhập</span></td>
+            <td class="px-4 py-3">—</td>
+            <td class="px-4 py-3">0</td>
+            <td class="px-4 py-3">0</td>
+            <td class="px-4 py-3">—</td>
+            <td class="px-4 py-3 text-right text-xs italic">Chờ HS vào học</td>
+          </tr>`).join("");
+
+        tbody.innerHTML = activeRows + pendingRows;
 
         document.querySelectorAll(".btn-view-student").forEach(btn => {
           btn.onclick = () => openStudentDetailModal(btn.dataset.uid);
@@ -1235,6 +1544,206 @@ const firebaseConfig = {
 
       renderChapterAndErrorCharts("teacherChapterChart", "teacherErrorChart", logs);
     }
+
+    // ==================== SUB-TAB 3.2: XỬ LÝ NHẬP DANH SÁCH HỌC SINH ====================
+    $("addRosterForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const className = $("rosterClassInput").value.trim().toUpperCase();
+      const lines = $("rosterNamesTextarea").value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+      if (!className || !lines.length) return;
+      const btn = $("btnSaveRoster");
+      btn.disabled = true;
+      btn.textContent = "Đang lưu...";
+
+      try {
+        for (const fullName of lines) {
+          const exists = rosterList.some(r => r.className === className && r.fullName.toLowerCase() === fullName.toLowerCase());
+          if (exists) continue;
+
+          const entry = { fullName, className, claimedByUid: null, createdAt: Date.now() };
+          if (IS_DEMO_MODE) {
+            const store = getDemoStore();
+            entry.id = "r_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+            store.roster.push(entry);
+            saveDemoStore(store);
+          } else {
+            const docRef = await addDoc(collection(db, "roster"), entry);
+            entry.id = docRef.id;
+          }
+          rosterList.push(entry);
+        }
+        $("rosterNamesTextarea").value = "";
+        await loadTeacherDashboard();
+        alert(`Đã lưu danh sách học sinh lớp ${className} thành công!`);
+      } catch (err) {
+        alert("Lỗi khi lưu danh sách (kiểm tra lại Firestore Rules mục /roster): " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Lưu vào danh sách lớp";
+      }
+    };
+
+    function renderRosterManager() {
+      const classes = Array.from(new Set(rosterList.map(r => r.className))).sort();
+      const filterSel = $("rosterFilterSelect");
+      const prev = filterSel.value;
+      filterSel.innerHTML = `<option value="ALL">Tất cả lớp (${rosterList.length} HS)</option>` +
+        classes.map(c => `<option value="${c}">Lớp ${c}</option>`).join("");
+      if (classes.includes(prev)) filterSel.value = prev;
+
+      const chosen = filterSel.value;
+      const list = chosen === "ALL" ? rosterList : rosterList.filter(r => r.className === chosen);
+      const container = $("rosterListContainer");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Chưa có học sinh nào trong danh sách. Hãy nhập tên ở khung bên trái!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((r, idx) => `
+        <div class="px-5 py-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+          <div>
+            <span class="text-xs font-mono text-slate-400 mr-2">${idx + 1}.</span>
+            <span class="font-bold text-sm text-slate-800">${r.fullName}</span>
+            <span class="ml-2 px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-bold">${r.className}</span>
+            ${r.claimedByUid ? '<span class="ml-1.5 text-xs text-emerald-600 font-semibold">✓ Đã liên kết</span>' : ''}
+          </div>
+          <button data-id="${r.id}" class="btn-del-roster text-xs text-rose-500 hover:text-rose-700 font-semibold">Xóa</button>
+        </div>`).join("");
+
+      document.querySelectorAll(".btn-del-roster").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("Xóa học sinh này khỏi danh sách lớp?")) return;
+          const id = btn.dataset.id;
+          if (IS_DEMO_MODE) {
+            const store = getDemoStore();
+            store.roster = store.roster.filter(r => r.id !== id);
+            saveDemoStore(store);
+          } else {
+            await deleteDoc(doc(db, "roster", id));
+          }
+          await loadTeacherDashboard();
+        };
+      });
+    }
+    $("rosterFilterSelect").onchange = renderRosterManager;
+
+    // ==================== SUB-TAB 3.3: XỬ LÝ THÊM & QUẢN LÝ CÂU HỎI ====================
+    $("qTypeSelect").onchange = () => {
+      const t = $("qTypeSelect").value;
+      $("qMcqFields").classList.toggle("hidden", t !== "mcq");
+      $("qTfFields").classList.toggle("hidden", t !== "tf");
+      $("qShortFields").classList.toggle("hidden", t !== "short");
+    };
+
+    $("addQuestionForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const chapter = $("qChapterInput").value.trim();
+      const type = $("qTypeSelect").value;
+      const text = $("qTextInput").value.trim();
+      const hint1 = $("qHint1Input").value.trim();
+      const hint2 = $("qHint2Input").value.trim();
+      const explanation = $("qExplanationInput").value.trim();
+      const errorTag = $("qErrorTagSelect").value;
+
+      const newQ = { chapter, type, text, hint1, hint2, explanation, errorTag, createdAt: Date.now() };
+
+      if (type === "mcq") {
+        const opts = [$("qOpt0").value.trim(), $("qOpt1").value.trim(), $("qOpt2").value.trim(), $("qOpt3").value.trim()];
+        if (opts.some(o => !o)) return alert("Vui lòng nhập đầy đủ cả 4 phương án A, B, C, D!");
+        const correctIdx = Number(document.querySelector('input[name="newMcqCorrect"]:checked').value);
+        newQ.options = opts;
+        newQ.answer = correctIdx;
+      } else if (type === "tf") {
+        const sts = [$("qTfSt0").value.trim(), $("qTfSt1").value.trim(), $("qTfSt2").value.trim(), $("qTfSt3").value.trim()];
+        if (sts.some(s => !s)) return alert("Vui lòng nhập đầy đủ cả 4 mệnh đề a, b, c, d!");
+        const ans = [
+          $("qTfAns0").value === "true",
+          $("qTfAns1").value === "true",
+          $("qTfAns2").value === "true",
+          $("qTfAns3").value === "true"
+        ];
+        newQ.statements = sts;
+        newQ.answer = ans;
+      } else if (type === "short") {
+        const ansStr = $("qShortAnsInput").value.trim().replace(",", ".");
+        if (!ansStr || isNaN(parseFloat(ansStr))) return alert("Vui lòng nhập đáp án là một con số hợp lệ!");
+        newQ.answer = ansStr;
+      }
+
+      const btn = $("btnSaveQuestion");
+      btn.disabled = true;
+      btn.textContent = "Đang lưu câu hỏi...";
+
+      try {
+        if (IS_DEMO_MODE) {
+          const store = getDemoStore();
+          newQ.id = "GV_" + Date.now().toString().slice(-4);
+          store.customQuestions.push(newQ);
+          saveDemoStore(store);
+        } else {
+          const docRef = await addDoc(collection(db, "questions"), newQ);
+          newQ.id = docRef.id;
+        }
+        $("addQuestionForm").reset();
+        $("qTypeSelect").dispatchEvent(new Event("change"));
+        await loadTeacherDashboard();
+        alert("Đã đưa câu hỏi mới vào ứng dụng thành công!");
+      } catch (err) {
+        alert("Lỗi khi lưu câu hỏi (kiểm tra lại Firestore Rules mục /questions): " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "➕ Đưa câu hỏi vào ứng dụng";
+      }
+    };
+
+    function renderQuestionBankManager() {
+      const chapters = Array.from(new Set(allQuestions.map(q => q.chapter)));
+      const sel = $("qBankFilterSelect");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="ALL">Tất cả (${allQuestions.length} câu)</option>` +
+        chapters.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (chapters.includes(prev)) sel.value = prev;
+
+      const chosen = sel.value;
+      const list = chosen === "ALL" ? allQuestions : allQuestions.filter(q => q.chapter === chosen);
+      const container = $("questionBankListContainer");
+      const typeLabel = { mcq: "Trắc nghiệm", tf: "Đúng/Sai", short: "Trả lời ngắn" };
+
+      container.innerHTML = list.slice().reverse().map(q => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">${q.chapter}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-semibold">${typeLabel[q.type] || q.type}</span>
+              ${q.isBuiltIn ? '<span class="text-[11px] text-slate-400">(Câu mẫu)</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-bold">GV tự thêm</span>'}
+            </div>
+            ${!q.isBuiltIn ? `<button data-qid="${q.id}" class="btn-del-question text-xs text-rose-600 hover:underline font-bold">Xóa</button>` : ''}
+          </div>
+          <div class="text-sm font-semibold text-slate-900">${q.text}</div>
+          <div class="text-xs text-slate-500"><b>Giải thích:</b> ${q.explanation || "Không có"}</div>
+        </div>`).join("");
+
+      document.querySelectorAll(".btn-del-question").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("Xóa câu hỏi này khỏi ngân hàng?")) return;
+          const qid = btn.dataset.qid;
+          if (IS_DEMO_MODE) {
+            const store = getDemoStore();
+            store.customQuestions = store.customQuestions.filter(q => q.id !== qid);
+            saveDemoStore(store);
+          } else {
+            await deleteDoc(doc(db, "questions", qid));
+          }
+          await loadTeacherDashboard();
+        };
+      });
+    }
+    $("qBankFilterSelect").onchange = renderQuestionBankManager;
 
     function openStudentDetailModal(uid) {
       const student = allUsersCache.find(u => u.uid === uid);
@@ -1305,7 +1814,7 @@ const firebaseConfig = {
 
     // ==================== VẼ BIỂU ĐỒ CHUNG (CHART.JS) ====================
     function renderChapterAndErrorCharts(chapCanvasId, errCanvasId, logs) {
-      const chapters = ["Động học", "Động lực học", "Năng lượng & Công"];
+      const chapters = Array.from(new Set(allQuestions.map(q => q.chapter)));
       const chapData = chapters.map(ch => {
         const sub = logs.filter(l => l.chapter === ch);
         return sub.length ? Math.round((sub.filter(l => l.isCorrect).length / sub.length) * 100) : 0;
@@ -1316,7 +1825,7 @@ const firebaseConfig = {
         type: "bar",
         data: {
           labels: chapters,
-          datasets: [{ label: "Tỷ lệ đúng (%)", data: chapData, backgroundColor: ["#3b82f6", "#6366f1", "#10b981"], borderRadius: 8 }]
+          datasets: [{ label: "Tỷ lệ đúng (%)", data: chapData, backgroundColor: ["#3b82f6", "#6366f1", "#10b981", "#8b5cf6", "#f59e0b"], borderRadius: 8 }]
         },
         options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
       });
@@ -1334,6 +1843,7 @@ const firebaseConfig = {
       });
     }
   </script>
+
   <!-- ==================== MODAL HƯỚNG DẪN ĐƯA RA MÀN HÌNH CHÍNH ==================== -->
   <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in">
@@ -1346,14 +1856,12 @@ const firebaseConfig = {
   </div>
 
   <script>
-    // Đăng ký Service Worker cho PWA
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
 
-    // Xử lý nút Cài đặt ứng dụng ra màn hình chính (Android & iOS)
     let deferredInstallPrompt = null;
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
