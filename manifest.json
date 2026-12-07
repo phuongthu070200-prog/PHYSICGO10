@@ -1,0 +1,25 @@
+{
+  "name": "PhysiQuest 10 - Ôn luyện Vật lí 10",
+  "short_name": "PhysiQuest 10",
+  "description": "Ứng dụng ôn luyện Vật lí 10 chuẩn GDPT 2018 có tài khoản học sinh và bảng theo dõi giáo viên.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
